@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f13">
+  <title>Kotik Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Фоновые орбы -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div style="display:flex;align-items:center;margin-bottom:12px;cursor:pointer;" id="openProfile">
+          <div class="avatar" id="userAvatar"></div>
+          <div style="flex:1;">
+            <div style="font-weight:700;font-size:16px;" id="userName">Kotik User</div>
+            <div style="font-size:12px;color:var(--text-secondary);">в сети</div>
+          </div>
+          <span class="badge badge-user" data-badge="user">🐱</span>
+        </div>
+        <input type="text" class="search-input" placeholder="Поиск чатов..." id="searchInput">
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button class="tab-btn active" data-tab="all">Все</button>
+          <button class="tab-btn" data-tab="personal">Личные</button>
+          <button class="tab-btn" data-tab="channels">Каналы</button>
+        </div>
+      </div>
+      <div class="chat-list" id="chatList"></div>
+    </aside>
+
+    <!-- Chat View -->
+    <main class="chat-view" id="chatView">
+      <div class="chat-header" id="chatHeader">
+        <button id="backBtn" style="display:none;background:none;border:none;color:white;font-size:22px;margin-right:10px;cursor:pointer;">←</button>
+        <div class="avatar" id="chatAvatar"></div>
+        <div style="flex:1;">
+          <div style="font-weight:600;display:flex;align-items:center;" id="chatName">Выберите чат</div>
+          <div style="font-size:12px;color:var(--text-secondary);" id="chatStatus"></div>
+        </div>
+      </div>
+      <div class="messages-container" id="messagesContainer">
+        <div style="text-align:center;color:var(--text-secondary);margin-top:40%;">Выберите чат 💬</div>
+      </div>
+      <div class="input-area">
+        <input type="text" class="message-input" placeholder="Написать сообщение..." id="messageInput" autocomplete="off">
+        <button class="send-btn" id="sendBtn">Мяу 🐾</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal">
+      <h3>⚙️ Настройки профиля</h3>
+      <label style="font-size:13px;color:var(--text-secondary);display:block;margin-bottom:6px;">Никнейм</label>
+      <input type="text" id="profileName" placeholder="Kotik User">
+      <label style="font-size:13px;color:var(--text-secondary);display:block;margin-bottom:6px;margin-top:12px;">URL Cloudflare Worker</label>
+      <input type="text" id="workerUrl" placeholder="https://your-worker.workers.dev">
+      <div style="display:flex;gap:10px;margin-top:20px;">
+        <button class="send-btn" id="saveProfile" style="flex:1;">Сохранить</button>
+        <button class="send-btn" id="closeModal" style="flex:1;background:rgba(255,255,255,0.1);">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
